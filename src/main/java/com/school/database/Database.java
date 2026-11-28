@@ -150,6 +150,8 @@ public class Database {
                 st.execute("ALTER TABLE school_settings ADD COLUMN school_email TEXT DEFAULT 'info@greenfield.edu.gh'");
                 st.execute("ALTER TABLE school_settings ADD COLUMN school_address TEXT DEFAULT 'Koforidua, Ghana'");
                 st.execute("ALTER TABLE school_settings ADD COLUMN school_logo_path TEXT");
+                st.execute("ALTER TABLE school_settings ADD COLUMN term_start_date TEXT");
+                st.execute("ALTER TABLE school_settings ADD COLUMN term_end_date TEXT");
             } catch (SQLException e) { /* Ignore if columns already exist */ }
 
             st.execute("CREATE TABLE IF NOT EXISTS report_card_remarks ("

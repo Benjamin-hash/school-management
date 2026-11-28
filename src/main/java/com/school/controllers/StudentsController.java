@@ -23,7 +23,7 @@ public class StudentsController {
     @FXML private TableView<Student> studentTable;
     @FXML private TableColumn<Student, String> colId, colName, colLevel, colClass, colStatus, colActions;
     @FXML private TextField searchField;
-    @FXML private Label lblTotalStudents, lblActiveJhs, lblActivePrimary, lblOwingFees, lblPagination;
+    @FXML private Label lblTotalStudents, lblActiveJhs, lblActivePrimary, lblOwingFees;
 
     private User currentUser;
     public void setCurrentUser(User user) { this.currentUser = user; }
@@ -128,8 +128,7 @@ public class StudentsController {
         lblActiveJhs.setText(String.valueOf(jhs));
         lblActivePrimary.setText(String.valueOf(primary));
         lblOwingFees.setText(String.valueOf(owing));
-        lblPagination.setText("Showing 1 to " + total + " of " + total + " students");
-    }
+        }
 
     private void showStudentDetails(Student student) {
         Dialog<ButtonType> dialog = new Dialog<>();

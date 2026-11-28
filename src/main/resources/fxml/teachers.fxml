@@ -55,14 +55,5 @@
                 <TableColumn fx:id="colActions" text="Actions" prefWidth="180"/>
             </columns>
         </TableView>
-
-        <!-- Footer -->
-        <HBox alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
-            <Label fx:id="lblPagination" text="Showing 0 to 0 of 0 teachers" style="-fx-text-fill: #64748b;"/>
-            <Pane HBox.hgrow="ALWAYS"/>
-            <Button text="Previous" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-cursor: hand;"/>
-            <Button text="1" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 4; -fx-padding: 4 10;"/>
-            <Button text="Next" style="-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-cursor: hand;"/>
-        </HBox>
     </VBox>
 </VBox>

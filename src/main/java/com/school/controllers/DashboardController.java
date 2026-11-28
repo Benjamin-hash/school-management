@@ -234,9 +234,15 @@ public class DashboardController {
             Button btnFee = createShortcutBtn("💰 Fee Setup", "/fxml/fee_structures.fxml");
             btnFee.setStyle("-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
 
-            Button btnAnnounce = createShortcutBtn("📢 Announcements", "/fxml/announcements.fxml");
+            // 2. Announcements (Blue) - FIXED
+            Button btnAnnounce = new Button("📢 Announcements");
             btnAnnounce.setStyle("-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
-
+            btnAnnounce.setMaxWidth(Double.MAX_VALUE);
+            btnAnnounce.setOnAction(e -> loadView("/fxml/announcements.fxml", c -> {
+                if (c instanceof AnnouncementsController) {
+                    ((AnnouncementsController) c).setCurrentUser(currentUser);
+                }
+            }));
             Button btnUsers = new Button("👥 User Accounts");
             btnUsers.setStyle("-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
             btnUsers.setMaxWidth(Double.MAX_VALUE);

@@ -18,7 +18,7 @@ public class TeacherController {
     @FXML private TableView<Teacher> teacherTable;
     @FXML private TableColumn<Teacher, String> colId, colName, colDepartment, colClasses, colStatus, colActions;
     @FXML private TextField searchField;
-    @FXML private Label lblTotalTeachers, lblActiveTeachers, lblJhsTeachers, lblPrimaryTeachers, lblPagination;
+    @FXML private Label lblTotalTeachers, lblActiveTeachers, lblJhsTeachers, lblPrimaryTeachers;
 
     private User currentUser;
     public void setCurrentUser(User user) { this.currentUser = user; }
@@ -158,7 +158,6 @@ public class TeacherController {
         lblActiveTeachers.setText(String.valueOf(total));
         lblJhsTeachers.setText(String.valueOf(jhs));
         lblPrimaryTeachers.setText(String.valueOf(primary));
-        lblPagination.setText("Showing 1 to " + total + " of " + total + " teachers");
     }
 
     @FXML

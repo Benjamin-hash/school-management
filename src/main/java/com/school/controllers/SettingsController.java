@@ -26,6 +26,7 @@ public class SettingsController {
         yearField.setText(SettingsDAO.getActiveYear());
         termChoice.setValue(SettingsDAO.getActiveTerm());
 
+        termStartDate.setValue(java.time.LocalDate.parse(SettingsDAO.getActiveYear().split("/")[0] + "-09-01"));
         // Load Profile Data
         schoolNameField.setText(SettingsDAO.getSchoolName());
         schoolEmailField.setText(SettingsDAO.getSchoolEmail());
