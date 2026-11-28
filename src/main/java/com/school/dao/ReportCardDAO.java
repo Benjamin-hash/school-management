@@ -30,4 +30,31 @@ public class ReportCardDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return list;
     }
+    public static String[] getRemarks(int studentId, int term, String year) {
+        String[] remarks = new String[]{"", ""}; // [0] = Teacher, [1] = Headmaster
+        String sql = "SELECT teacher_remark, headmaster_remark FROM report_card_remarks WHERE student_id = ? AND term = ? AND academic_year = ?";
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, studentId); ps.setInt(2, term); ps.setString(3, year);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                remarks[0] = rs.getString("teacher_remark") != null ? rs.getString("teacher_remark") : "";
+                remarks[1] = rs.getString("headmaster_remark") != null ? rs.getString("headmaster_remark") : "";
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return remarks;
+    }
+
+    public static void saveRemarks(int studentId, int term, String year, String teacherRemark, String headmasterRemark) {
+        String sql = "INSERT INTO report_card_remarks (student_id, term, academic_year, teacher_remark, headmaster_remark) " +
+                "VALUES (?, ?, ?, ?, ?) " +
+                "ON CONFLICT(student_id, term, academic_year) DO UPDATE SET " +
+                "teacher_remark = excluded.teacher_remark, headmaster_remark = excluded.headmaster_remark";
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, studentId); ps.setInt(2, term); ps.setString(3, year);
+            ps.setString(4, teacherRemark); ps.setString(5, headmasterRemark);
+            ps.executeUpdate();
+        } catch (SQLException e) { e.printStackTrace(); }
+    }
 }

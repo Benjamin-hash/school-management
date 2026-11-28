@@ -3,37 +3,69 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.AttendanceController" spacing="10" style="-fx-padding: 10;">
+      fx:controller="com.school.controllers.AttendanceController" spacing="20" style="-fx-padding: 20;">
 
-    <Label text="Daily Attendance" styleClass="module-title"/>
+    <!-- TOP ACTION BAR -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
+        <Label text="Select Class:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="classChoice" prefWidth="150" promptText="Select Class"/>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Label text="Class:"/>
-        <ChoiceBox fx:id="classChoice" prefWidth="150"/>
-        <Label text="Date:"/>
+        <Label text="Date:" style="-fx-font-weight: bold;"/>
         <DatePicker fx:id="datePicker"/>
+
+        <Pane HBox.hgrow="ALWAYS"/>
+
+        <Button text="✓ Mark All Present" onAction="#handleMarkAllPresent" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 6; -fx-text-fill: #1e293b; -fx-font-weight: bold;"/>
+        <Button text="💾 Save Attendance" onAction="#handleSave" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6;"/>
     </HBox>
 
-    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0 5 0;">
-        <Label text="Quick Actions:" style="-fx-font-weight: bold;"/>
-        <Button text="Mark All Present" onAction="#handleMarkAllPresent" style="-fx-background-color: #10b981; -fx-font-size: 12px;"/>
-        <Button text="Mark All Absent" onAction="#handleMarkAllAbsent" style="-fx-background-color: #ef4444; -fx-font-size: 12px;"/>
-    </HBox>
-    <HBox spacing="20" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
-        <Label fx:id="totalPresentLabel" text="Present: 0" style="-fx-text-fill: #166534; -fx-font-weight: bold; -fx-font-size: 14px;"/>
-        <Label fx:id="totalAbsentLabel" text="Absent: 0" style="-fx-text-fill: #991b1b; -fx-font-weight: bold; -fx-font-size: 14px;"/>
-        <Label fx:id="totalLateLabel" text="Late: 0" style="-fx-text-fill: #854d0e; -fx-font-weight: bold; -fx-font-size: 14px;"/>
-    </HBox>
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <!-- LEFT: Roll Call Table -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Student Roll-Call Table" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <!-- Optional: Add search here if needed -->
+            </HBox>
 
-    <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colName" text="Student Name" prefWidth="250"/>
-            <TableColumn fx:id="colStatus" text="Status" prefWidth="150"/>
-        </columns>
-    </TableView>
+            <TableView fx:id="attendanceTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                    <TableColumn fx:id="colName" text="Student Name" prefWidth="200"/>
+                    <TableColumn fx:id="colStatus" text="Status Toggles" prefWidth="280"/>
+                </columns>
+            </TableView>
+        </VBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Button text="Save Attendance" onAction="#handleSave" style="-fx-background-color: #27ae60;"/>
-        <Label fx:id="msgLabel" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+        <!-- RIGHT: Summary & Notes -->
+        <VBox prefWidth="300" spacing="20">
+
+            <!-- Summary Card -->
+            <VBox styleClass="card" spacing="15">
+                <Label text="Attendance Summary" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <HBox spacing="10">
+                    <VBox style="-fx-background-color: #dcfce7; -fx-padding: 10; -fx-background-radius: 8;" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Present" style="-fx-text-fill: #166534; -fx-font-size: 11px;"/>
+                        <Label fx:id="lblPresentCount" text="0" style="-fx-text-fill: #166534; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: #fee2e2; -fx-padding: 10; -fx-background-radius: 8;" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Absent" style="-fx-text-fill: #991b1b; -fx-font-size: 11px;"/>
+                        <Label fx:id="lblAbsentCount" text="0" style="-fx-text-fill: #991b1b; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: #fef08a; -fx-padding: 10; -fx-background-radius: 8;" HBox.hgrow="ALWAYS" alignment="CENTER">
+                        <Label text="Late" style="-fx-text-fill: #854d0e; -fx-font-size: 11px;"/>
+                        <Label fx:id="lblLateCount" text="0" style="-fx-text-fill: #854d0e; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Quick Notes Card -->
+            <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Quick Notes" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <TextArea fx:id="notesArea" promptText="Class Notes / Absentees Summary" VBox.vgrow="ALWAYS" style="-fx-background-radius: 8;"/>
+                <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
+            </VBox>
+        </VBox>
     </HBox>
 </VBox>

@@ -19,6 +19,30 @@ public class LoginController {
     @FXML private PasswordField passwordField;
     @FXML private Label errorLabel;
 
+    @FXML private Label schoolNameLabel;
+
+    @FXML private javafx.scene.image.ImageView schoolLogoView;
+
+
+    @FXML
+    private void initialize() {
+        // Load dynamic school name
+        String schoolName = com.school.dao.SettingsDAO.getSchoolName();
+        if (schoolName != null && !schoolName.isEmpty()) {
+            schoolNameLabel.setText(schoolName.toUpperCase());
+        }
+
+        // Load dynamic school logo
+        String logoPath = com.school.dao.SettingsDAO.getSchoolLogoPath();
+        if (logoPath != null && new java.io.File(logoPath).exists()) {
+            schoolLogoView.setImage(new javafx.scene.image.Image(new java.io.File(logoPath).toURI().toString()));
+        } else {
+            // Optional: Hide the logo view if no logo is uploaded
+            schoolLogoView.setVisible(false);
+            schoolLogoView.setManaged(false);
+        }
+    }
+
     @FXML
     private void handleLogin() {
         String username = usernameField.getText().trim();

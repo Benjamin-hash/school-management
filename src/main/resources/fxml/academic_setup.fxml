@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.AcademicSetupController" spacing="20" style="-fx-padding: 20;">
+
+    <!-- LEFT CARD: Classes List -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Classes List" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="+ Add Subject" onAction="#handleAddSubject" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="+ Add Class" onAction="#handleAddClass" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <TextField fx:id="searchClassField" promptText="Search classes..." style="-fx-background-radius: 20; -fx-padding: 8 15;"/>
+
+        <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colClassName" text="Class Name" prefWidth="120"/>
+                <TableColumn fx:id="colGradeLevel" text="Level" prefWidth="100"/>
+                <TableColumn fx:id="colHomeroom" text="Homeroom Teacher" prefWidth="150"/>
+                <TableColumn fx:id="colClassActions" text="Action" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- RIGHT CARD: Assigned Subjects -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Assigned Subjects" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="+ Assign Subject" onAction="#handleAssignSubject" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Choose a Class:" style="-fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="classSelector" prefWidth="200" promptText="Select Class"/>
+        </HBox>
+
+        <TableView fx:id="subjectTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colSubjectName" text="Subject Name" prefWidth="200"/>
+                <TableColumn fx:id="colAssignedTeacher" text="Assigned Teacher" prefWidth="200"/>
+                <TableColumn fx:id="colSubjectActions" text="Action" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>

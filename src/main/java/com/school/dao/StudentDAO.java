@@ -293,4 +293,25 @@ public class StudentDAO {
             e.printStackTrace();
         }
     }
+    public static int getStudentsOwingFees() {
+        String sql = "SELECT COUNT(DISTINCT student_id) FROM fees WHERE status != 'PAID'";
+        try (Connection conn = Database.getConnection();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            if (rs.next()) return rs.getInt(1);
+        } catch (SQLException e) { e.printStackTrace(); }
+        return 0;
+    }
+
+    public static int getNextId() {
+        String sql = "SELECT MAX(id) FROM students";
+        try (Connection conn = Database.getConnection();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            if (rs.next()) {
+                return rs.getInt(1) + 1; // Returns 1 if table is empty
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return 1;
+    }
 }

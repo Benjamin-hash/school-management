@@ -1,51 +1,199 @@
-/* custom.css */
-.sidebar {
-    -fx-background-color: #0f172a;
-}
-.menu-btn {
-    -fx-text-fill: #94a3b8;
-    -fx-background-color: transparent;
-}
-.menu-btn:hover {
-    -fx-background-color: #1e293b;
-    -fx-text-fill: white;
-}
-.menu-btn.active {
-    -fx-background-color: #3b82f6;
-    -fx-text-fill: white;
-}
-
-/* --- MODERN SIDEBAR --- */
+/* =========================================
+   TOP NAVIGATION
+   ========================================= */
 .menu-btn {
     -fx-background-color: transparent;
-    -fx-text-fill: #64748b;
+    -fx-text-fill: #cbd5e1;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 12 15 12 15;
-    -fx-background-radius: 8;
+    -fx-padding: 8 18;
+    -fx-background-radius: 20;
     -fx-cursor: hand;
 }
 .menu-btn:hover {
-    -fx-background-color: #f1f5f9;
-    -fx-text-fill: #0f172a;
+    -fx-text-fill: white;
+    -fx-background-color: rgba(255,255,255,0.1);
 }
 .menu-btn.active {
-    -fx-background-color: #eff6ff; /* Soft blue */
-    -fx-text-fill: #3b82f6; /* Bold blue text */
-    -fx-border-color: transparent transparent transparent #3b82f6; /* Blue left border */
-    -fx-border-width: 0 0 0 4;
-    -fx-border-radius: 8;
+    -fx-background-color: white;
+    -fx-text-fill: #1e293b; /* Dark text on white pill */
 }
 
-/* --- MODERN CARDS --- */
-.class-card {
+/* =========================================
+   CARDS & CONTAINERS
+   ========================================= */
+.card {
     -fx-background-color: white;
     -fx-background-radius: 12;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 15, 0, 0, 5);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 15, 0, 0, 5);
     -fx-padding: 20;
 }
-.class-card:hover {
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 8);
+
+/* Stats Boxes (Total Students, etc) */
+.stat-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-padding: 15;
+}
+
+/* =========================================
+   TABLES & BADGES
+   ========================================= */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #1e293b; /* Dark header from mockup */
+}
+.table-view .column-header .label {
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-cell-size: 45px;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+.table-row-cell selected {
+    -fx-background-color: #f8fafc;
+}
+
+/* Status Badges */
+.badge-active {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-background-radius: 12;
+    -fx-padding: 4 10;
+    -fx-font-weight: bold;
+}
+.badge-suspended {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+    -fx-background-radius: 12;
+    -fx-padding: 4 10;
+    -fx-font-weight: bold;
+}
+
+/* Add this to the bottom of custom.css */
+.stat-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 3);
+    -fx-padding: 15 20;
+    -fx-min-width: 180;
+}
+
+.badge-active {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-background-radius: 15;
+    -fx-padding: 4 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.badge-suspended {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+    -fx-background-radius: 15;
+    -fx-padding: 4 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+/* Table styling for the mockup */
+.table-view .column-header-background {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+    -fx-padding: 12 0;
+}
+/* Make chart backgrounds transparent */
+.chart {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+}
+.chart-plot-background {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+}
+/* Make grid lines subtle */
+.chart-vertical-grid-lines, .chart-horizontal-grid-lines {
+    -fx-stroke: transparent;
+}
+/* Report Card Button */
+.button-teal {
+    -fx-background-color: #0d9488;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}
+/* Dashboard specific styles */
+.dashboard-stat-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 10, 0, 0, 3);
+    -fx-padding: 20;
+}
+
+.shortcut-btn {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: bold;
+    -fx-padding: 15;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.02), 5, 0, 0, 2);
+}
+.shortcut-btn:hover {
+    -fx-border-color: #3b82f6;
+    -fx-text-fill: #3b82f6;
+}
+
+/* Status Badges */
+.badge-active {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-background-radius: 15;
+    -fx-padding: 4 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-suspended {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+    -fx-background-radius: 15;
+    -fx-padding: 4 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+.badge-inactive {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+    -fx-background-radius: 15;
+    -fx-padding: 4 12;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+/* Dark Table Header */
+.table-view .column-header-background {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8 8 0 0;
+}
+.table-view .column-header .label {
+    -fx-text-fill: white !important;
+    -fx-font-weight: bold;
+    -fx-padding: 12 0;
 }

@@ -138,4 +138,32 @@ public class TeacherDAO {
         } catch (SQLException e) { e.printStackTrace(); }
         return 0;
     }
+
+    public static String getSubjectsTaughtString(int teacherId) {
+        String sql = "SELECT DISTINCT s.name FROM subjects s JOIN class_subjects cs ON cs.subject_id = s.id WHERE cs.teacher_id = ?";
+        StringBuilder sb = new StringBuilder();
+        try (Connection conn = Database.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, teacherId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(rs.getString("name"));
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return sb.length() > 0 ? sb.toString() : "Not Assigned";
+    }
+
+    public static String getClassesTaughtString(int teacherId) {
+        String sql = "SELECT DISTINCT c.name FROM classes c JOIN class_subjects cs ON cs.class_id = c.id WHERE cs.teacher_id = ?";
+        StringBuilder sb = new StringBuilder();
+        try (Connection conn = Database.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, teacherId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                if (sb.length() > 0) sb.append(", ");
+                sb.append(rs.getString("name"));
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return sb.length() > 0 ? sb.toString() : "None";
+    }
 }

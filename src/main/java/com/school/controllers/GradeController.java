@@ -11,6 +11,7 @@ import com.school.models.SchoolClass;
 import com.school.models.Subject;
 import com.school.models.User;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -20,24 +21,18 @@ import javafx.util.converter.DoubleStringConverter;
 
 public class GradeController {
 
-    @FXML
-    private ChoiceBox<SchoolClass> classChoice;
-    @FXML
-    private ChoiceBox<Subject> subjectChoice;
-    @FXML
-    private Label activeSessionLabel;
-    @FXML
-    private Label msgLabel;
+    @FXML private ComboBox<SchoolClass> classChoice;
+    @FXML private ComboBox<Subject> subjectChoice;
+    @FXML private ComboBox<Integer> termChoice;
+    @FXML private Label msgLabel;
 
-    @FXML
-    private TableView<GradeRecord> gradeTable;
-    @FXML
-    private TableColumn<GradeRecord, String> colName;
-    @FXML
-    private TableColumn<GradeRecord, Double> colScore;
+    @FXML private TableView<GradeRecord> gradeTable;
+    @FXML private TableColumn<GradeRecord, String> colId, colName, colGrade;
+    @FXML private TableColumn<GradeRecord, Double> colClassScore, colExamScore;
+    @FXML private TableColumn<GradeRecord, String> colTotal;
 
     private User currentUser;
-    private ObservableList<GradeRecord> gradeList = FXCollections.observableArrayList();
+    private final ObservableList<GradeRecord> gradeList = FXCollections.observableArrayList();
 
     public void setCurrentUser(User user) {
         this.currentUser = user;
@@ -46,34 +41,58 @@ public class GradeController {
 
     @FXML
     private void initialize() {
-        String activeYear = SettingsDAO.getActiveYear();
-        int activeTerm = SettingsDAO.getActiveTerm();
-        activeSessionLabel.setText("Active Session: " + activeYear + " (Term " + activeTerm + ")");
+        termChoice.setItems(FXCollections.observableArrayList(1, 2, 3));
+        termChoice.setValue(SettingsDAO.getActiveTerm());
 
-        colName.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().getStudentName()));
-
-        colScore.setCellValueFactory(cd -> new SimpleObjectProperty<>(cd.getValue().getScore()));
-        colScore.setCellFactory(TextFieldTableCell.forTableColumn(new DoubleStringConverter()));
-        colScore.setOnEditCommit(event -> {
-            double newScore = event.getNewValue();
-            if (newScore < 0 || newScore > 100) {
-                msgLabel.setText("Error: Score must be between 0 and 100.");
-                msgLabel.setStyle("-fx-text-fill: red;");
-                gradeTable.refresh();
-            } else {
-                event.getRowValue().setScore(newScore);
-                msgLabel.setText("");
+        // Create a custom converter that formats to 1 decimal place
+        javafx.util.StringConverter<Double> formattedConverter = new javafx.util.StringConverter<>() {
+            @Override
+            public String toString(Double value) {
+                return value == null ? "" : String.format("%.1f", value);
             }
+            @Override
+            public Double fromString(String string) {
+                try {
+                    return Double.parseDouble(string);
+                } catch (NumberFormatException e) {
+                    return 0.0;
+                }
+            }
+        };
+
+        // Setup Table Columns
+        colId.setCellValueFactory(cd -> new SimpleStringProperty(String.format("ADM-2026-%03d", cd.getValue().getStudentId())));
+        colName.setCellValueFactory(cd -> new SimpleStringProperty(cd.getValue().getStudentName()));
+
+        // Editable Class Score
+        colClassScore.setCellValueFactory(cd -> new SimpleObjectProperty<>(cd.getValue().getClassScore()));
+        colClassScore.setCellFactory(TextFieldTableCell.forTableColumn(formattedConverter)); // <-- Use custom converter
+        colClassScore.setOnEditCommit(event -> {
+            event.getRowValue().setClassScore(event.getNewValue());
+            gradeTable.refresh();
         });
 
-        gradeTable.setEditable(true);
+        // Editable Exam Score
+        colExamScore.setCellValueFactory(cd -> new SimpleObjectProperty<>(cd.getValue().getExamScore()));
+        colExamScore.setCellFactory(TextFieldTableCell.forTableColumn(formattedConverter)); // <-- Use custom converter
+        colExamScore.setOnEditCommit(event -> {
+            event.getRowValue().setExamScore(event.getNewValue());
+            gradeTable.refresh();
+        });
+
+        // Format the Total Score column as well so it looks clean
+        colTotal.setCellValueFactory(cd -> new SimpleStringProperty(String.format("%.1f", cd.getValue().getTotalScore())));
+        colGrade.setCellValueFactory(cd -> new SimpleStringProperty(cd.getValue().getGradeLetter()));
+
         gradeTable.setItems(gradeList);
 
+        // Listeners
         classChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> {
             loadSubjects();
             loadGrades();
         });
         subjectChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> loadGrades());
+        termChoice.getSelectionModel().selectedItemProperty().addListener((obs, oldV, newV) -> loadGrades());
     }
 
     private void loadClasses() {
@@ -82,14 +101,12 @@ public class GradeController {
         } else {
             classChoice.setItems(FXCollections.observableArrayList(TeacherDAO.getClassesForTeacher(currentUser.getTeacherId())));
         }
+        if (!classChoice.getItems().isEmpty()) classChoice.getSelectionModel().selectFirst();
     }
 
     private void loadSubjects() {
         SchoolClass selectedClass = classChoice.getValue();
-        if (selectedClass == null) {
-            subjectChoice.getItems().clear();
-            return;
-        }
+        if (selectedClass == null) { subjectChoice.getItems().clear(); return; }
 
         if ("ADMIN".equals(currentUser.getRole())) {
             subjectChoice.setItems(FXCollections.observableArrayList(SubjectDAO.getAll()));
@@ -98,45 +115,38 @@ public class GradeController {
                     ClassSubjectDAO.getSubjectsForTeacherInClass(currentUser.getTeacherId(), selectedClass.getId())
             ));
         }
+        if (!subjectChoice.getItems().isEmpty()) subjectChoice.getSelectionModel().selectFirst();
     }
 
     private void loadGrades() {
         SchoolClass c = classChoice.getValue();
         Subject s = subjectChoice.getValue();
+        Integer t = termChoice.getValue();
 
-        if (c == null || s == null) {
-            gradeList.clear();
-            return;
-        }
+        if (c == null || s == null || t == null) { gradeList.clear(); return; }
 
-        int term = SettingsDAO.getActiveTerm();
         String year = SettingsDAO.getActiveYear();
-
-        gradeList.setAll(GradeDAO.getGradesForClass(c.getId(), s.getId(), term, year));
+        gradeList.setAll(GradeDAO.getGradesForClass(c.getId(), s.getId(), t, year));
+        msgLabel.setText("");
     }
 
     @FXML
     private void handleSave() {
-        if (gradeList.isEmpty()) return;
+        if (gradeList.isEmpty() || subjectChoice.getValue() == null) return;
 
         Subject s = subjectChoice.getValue();
-        int term = SettingsDAO.getActiveTerm();
+        int term = termChoice.getValue();
         String year = SettingsDAO.getActiveYear();
 
         for (GradeRecord record : gradeList) {
-            // DEBUG PRINT: This will show in your IDE console!
-            System.out.println("SAVING GRADE -> Student ID: " + record.getStudentId() + " | Term: " + term + " | Year: " + year + " | Score: " + record.getScore());
+            // Save the TOTAL score to the database
+            GradeDAO.saveGrade(record.getStudentId(), s.getId(), term, year, record.getTotalScore(), currentUser.getId());
 
-            GradeDAO.saveGrade(record.getStudentId(), s.getId(), term, year, record.getScore(), currentUser.getId());
-
-            com.school.dao.AuditDAO.log(
-                    currentUser.getId(),
-                    "GRADE_UPDATE",
-                    "Saved " + s.getName() + " score for " + record.getStudentName() + " as " + record.getScore() + " (Term " + term + ")"
-            );
+            com.school.dao.AuditDAO.log(currentUser.getId(), "GRADE_UPDATE",
+                    "Updated " + s.getName() + " total score for " + record.getStudentName() + " to " + record.getTotalScore());
         }
 
         msgLabel.setText("Grades saved successfully!");
-        msgLabel.setStyle("-fx-text-fill: #27ae60;");
+        msgLabel.setStyle("-fx-text-fill: #10b981; -fx-font-weight: bold;");
     }
 }

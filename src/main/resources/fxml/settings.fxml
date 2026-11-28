@@ -3,29 +3,82 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.SettingsController" spacing="15" style="-fx-padding: 20;">
+      fx:controller="com.school.controllers.SettingsController" spacing="20" style="-fx-padding: 20;">
 
-    <Label text="Global School Settings" styleClass="module-title"/>
-    <Label text="Set the active Academic Year and Term. This affects all Grade and Attendance entry." styleClass="module-note"/>
+    <GridPane hgap="20" vgap="20">
 
-    <GridPane hgap="10" vgap="15">
-        <Label text="Academic Year:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="yearField" promptText="e.g. 2026/2027" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+        <!-- CARD 1: School Profile -->
+        <VBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="10" prefWidth="550">
+            <Label text="School Profile" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <HBox spacing="15">
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text="School Name"/>
+                    <TextField fx:id="schoolNameField"/>
+                    <Label text="Email Address"/>
+                    <TextField fx:id="schoolEmailField"/>
+                    <Label text="Physical Address"/>
+                    <TextField fx:id="schoolAddressField"/>
+                </VBox>
+                <VBox spacing="5" alignment="CENTER">
+                    <Label text="School Logo"/>
+                    <VBox alignment="CENTER" spacing="5" style="-fx-border-color: #cbd5e1; -fx-border-style: dashed; -fx-border-radius: 8; -fx-padding: 20;">
+                        <Label text="⬆" style="-fx-font-size: 24px; -fx-text-fill: #64748b;"/>
+                        <Button text="Upload" onAction="#handleUploadLogo" style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-font-size: 11px;"/>
+                    </VBox>
+                </VBox>
+            </HBox>
+            <Button text="Save Changes" onAction="#handleSaveProfile" maxWidth="Infinity" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 8;"/>
+        </VBox>
 
-        <Label text="Current Term:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <ChoiceBox fx:id="termChoice" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="150"/>
+        <!-- CARD 2: Academic Session -->
+        <VBox styleClass="card" GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="10" prefWidth="550">
+            <Label text="Academic Session &amp; Term" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Active Session"/>
+                    <TextField fx:id="yearField"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Active Term"/>
+                    <ComboBox fx:id="termChoice" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Term Start Date"/>
+                    <DatePicker fx:id="termStartDate" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Term End Date"/>
+                    <DatePicker fx:id="termEndDate" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <Button text="Apply Session" onAction="#handleSave" maxWidth="Infinity" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-background-radius: 8;"/>
+        </VBox>
+
+        <!-- CARD 4: System & Backup (Now spans both columns) -->
+        <VBox styleClass="card" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2" spacing="15">
+            <Label text="System &amp; Backup" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Database Status"/>
+                    <Label text="Connected (Offline Local)" style="-fx-text-fill: #10b981; -fx-font-weight: bold; -fx-padding: 8; -fx-background-color: #f1f5f9; -fx-background-radius: 6;"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Auto Backup Interval"/>
+                    <ComboBox maxWidth="Infinity" promptText="Weekly"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20">
+                <Button text="Backup Database Now" onAction="#handleBackup" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-padding: 12; -fx-background-radius: 8;"/>
+                <Button text="Restore from Backup" onAction="#handleRestoreBackup" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-text-fill: #1e293b; -fx-padding: 12;"/>
+            </HBox>
+            <Label fx:id="msgLabel" text="Last Backup: Today" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+        </VBox>
     </GridPane>
-
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Button text="Save Settings" onAction="#handleSave" style="-fx-background-color: #3498db;"/>
-        <Label fx:id="msgLabel"/>
-    </HBox>
-
-    <!-- NEW BACKUP SECTION -->
-    <Separator style="-fx-padding: 10 0 0 0;"/>
-
-    <Label text="Data Management" styleClass="module-title" style="-fx-font-size: 18px;"/>
-    <Label text="It is highly recommended to backup your database at the end of every term." styleClass="module-note"/>
-    <Button text="Backup Database" onAction="#handleBackup" style="-fx-background-color: #27ae60; -fx-padding: 10 20 10 20;"/>
-
 </VBox>

@@ -2,41 +2,95 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.ReportCardController" spacing="15" style="-fx-padding: 20;">
+      fx:controller="com.school.controllers.ReportCardController" spacing="20" style="-fx-padding: 20;">
 
-    <Label text="Student Report Card" styleClass="module-title"/>
+    <!-- Top Selection Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
+        <VBox spacing="5">
+            <Label text="Class" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="classChoice" prefWidth="150" promptText="Select Class"/>
+        </VBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Label text="Class:"/>
-        <ChoiceBox fx:id="classChoice" prefWidth="120"/>
-        <Label text="Student:"/>
-        <ChoiceBox fx:id="studentChoice" prefWidth="200"/>
-        <Button text="Print Report Card" onAction="#handlePrint" style="-fx-background-color: #3498db;"/>
+        <VBox spacing="5">
+            <Label text="Student" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="studentChoice" prefWidth="200" promptText="Select Student"/>
+        </VBox>
+
+        <VBox spacing="5">
+            <Label text="Term" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="termChoice" prefWidth="100" promptText="Term 1"/>
+        </VBox>
+
+        <Pane HBox.hgrow="ALWAYS"/>
+
+        <Button text="Generate Report Card" onAction="#handlePrint" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-cursor: hand;"/>
+        <Button text="📄 Export PDF" onAction="#handleExportPdf" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-cursor: hand;"/>
     </HBox>
 
-    <!-- PRINTABLE AREA -->
-    <VBox fx:id="printArea" spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #cbd5e1; -fx-border-radius: 8;">
-        <Label text="Greenfield High School" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
-        <Label fx:id="sessionLabel" style="-fx-font-size: 14px; -fx-text-fill: #64748b;"/>
-        <Separator/>
+    <!-- Main Split View -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
 
-        <!-- NEW: STUDENT NAME & ATTENDANCE ROW -->
-        <HBox spacing="30" alignment="CENTER_LEFT">
-            <Label fx:id="studentNameLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
-            <Label fx:id="attendanceLabel" style="-fx-font-size: 14px; -fx-text-fill: #64748b; -fx-font-weight: bold;"/>
-        </HBox>
+        <!-- LEFT: Preview Table & Remarks -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15" style="-fx-padding: 15;">
+            <Label text="Report Card Preview" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Label fx:id="schoolNameLabel" text="GREENFIELD HIGH SCHOOL" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0d9488;"/>
 
-        <TableView fx:id="reportTable" prefHeight="300">
-            <columns>
-                <TableColumn fx:id="colSubject" text="Subject" prefWidth="250"/>
-                <TableColumn fx:id="colScore" text="Score" prefWidth="100"/>
-                <TableColumn fx:id="colGrade" text="Grade" prefWidth="100"/>
-            </columns>
-        </TableView>
+            <!-- Student Info Header -->
+            <VBox spacing="5" style="-fx-padding: 10; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-color: #f8fafc;">
+                <Label fx:id="studentNameLabel" text="Student Name" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label fx:id="studentIdLabel" text="Student ID: ADM-2026-001" style="-fx-text-fill: #64748b;"/>
+            </VBox>
 
-        <HBox spacing="30" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
-            <Label fx:id="totalScoreLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-            <Label fx:id="averageLabel" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
-        </HBox>
-    </VBox>
+            <!-- TableView takes up remaining space -->
+            <TableView fx:id="reportTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colSubject" text="Subject Name" prefWidth="200"/>
+                    <TableColumn fx:id="colClassScore" text="Class (30%)" prefWidth="100"/>
+                    <TableColumn fx:id="colExamScore" text="Exam (70%)" prefWidth="100"/>
+                    <TableColumn fx:id="colTotal" text="Total (100%)" prefWidth="100"/>
+                    <TableColumn fx:id="colGrade" text="Grade" prefWidth="80"/>
+                </columns>
+            </TableView>
+
+            <!-- Remarks Section (Stacked below table) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-background-color: #f8fafc;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Teacher Remarks:" style="-fx-font-weight: bold; -fx-min-width: 130;"/>
+                    <TextArea fx:id="teacherRemarkField" promptText="Enter teacher's remarks here..." prefRowCount="2" wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Headmaster Remarks:" style="-fx-font-weight: bold; -fx-min-width: 130;"/>
+                    <TextArea fx:id="headmasterRemarkField" promptText="Enter headmaster's remarks here..." prefRowCount="2" wrapText="true" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button text="💾 Save Remarks" onAction="#handleSaveRemarks" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </VBox>
+        </VBox>
+
+        <!-- RIGHT: Summary Panel -->
+        <VBox styleClass="card" prefWidth="350" spacing="20" style="-fx-padding: 20;">
+            <Label text="Performance &amp; Attendance Summary" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <VBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="5">
+                    <Label text="Average Score" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="averageLabel" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #0d9488;"/>
+                </VBox>
+                <VBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="5">
+                    <Label text="Total Graded" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+                    <Label fx:id="totalGradedLabel" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+
+            <Label text="Attendance Summary" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <HBox spacing="10">
+                <Label fx:id="attendancePresent" text="Present: 0 days" style="-fx-background-color: #d1fae5; -fx-text-fill: #065f46; -fx-padding: 4 10; -fx-background-radius: 15; -fx-font-size: 12px;"/>
+                <Label fx:id="attendanceAbsent" text="Absent: 0 days" style="-fx-background-color: #fee2e2; -fx-text-fill: #991b1b; -fx-padding: 4 10; -fx-background-radius: 15; -fx-font-size: 12px;"/>
+            </HBox>
+
+            <VBox alignment="CENTER" VBox.vgrow="ALWAYS" style="-fx-padding: 20 0 0 0;">
+                <Label fx:id="overallGradeLabel" text="-" style="-fx-font-size: 64px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                <Label text="Overall Grade" style="-fx-text-fill: #64748b; -fx-font-size: 14px;"/>
+            </VBox>
+        </VBox>
+    </HBox>
 </VBox>

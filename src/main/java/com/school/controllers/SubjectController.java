@@ -29,11 +29,18 @@ public class SubjectController {
 
     private void refresh() { list.setAll(SubjectDAO.getAll()); }
 
-    @FXML private void handleAdd() {
-        if (!nameField.getText().isEmpty()) {
-            SubjectDAO.insert(nameField.getText());
+    @FXML
+    private void handleAdd() {
+        String name = nameField.getText().trim();
+        if (name.isEmpty()) return;
+        try {
+            SubjectDAO.insert(name);
             refresh();
             nameField.clear();
+        } catch (Exception e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR, "Error adding subject: " + e.getMessage());
+            alert.showAndWait();
+            e.printStackTrace();
         }
     }
 }

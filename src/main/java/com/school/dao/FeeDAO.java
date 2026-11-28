@@ -8,21 +8,23 @@ import java.util.List;
 
 public class FeeDAO {
 
-    // 1. Generate bills for the whole class based on the fee_structures table
     public static int generateBillsForClass(int classId, int term, String year) {
-        String sql = "INSERT OR IGNORE INTO fees (student_id, term, academic_year, amount_due, status) " +
+        String sql = "INSERT INTO fees (student_id, term, academic_year, amount_due, status) " +
                 "SELECT s.id, ?, ?, fs.amount, 'UNPAID' " +
                 "FROM students s " +
                 "JOIN classes c ON c.id = s.class_id " +
                 "JOIN fee_structures fs ON fs.level = c.level AND fs.term = ? " +
-                "WHERE s.class_id = ? AND s.status = 'active'";
+                "WHERE s.class_id = ? AND s.status = 'active' " +
+                // THIS IS THE FIX: Update the amount if it already exists, BUT only if it's UNPAID
+                "ON CONFLICT(student_id, term, academic_year) DO UPDATE SET amount_due = excluded.amount_due " +
+                "WHERE fees.status = 'UNPAID'";
         try (Connection conn = Database.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, term);
             ps.setString(2, year);
             ps.setInt(3, term);
             ps.setInt(4, classId);
-            return ps.executeUpdate(); // Returns how many bills were created
+            return ps.executeUpdate();
         } catch (SQLException e) { e.printStackTrace(); return 0; }
     }
 

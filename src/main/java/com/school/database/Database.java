@@ -139,6 +139,28 @@ public class Database {
                     + "details TEXT NOT NULL,"
                     + "timestamp TEXT DEFAULT (datetime('now', 'localtime')))");
 
+            st.execute("CREATE TABLE IF NOT EXISTS school_settings ("
+                    + "id INTEGER PRIMARY KEY CHECK (id = 1),"
+                    + "current_academic_year TEXT NOT NULL,"
+                    + "current_term INTEGER NOT NULL)");
+
+            // ADD THESE 3 LINES JUST BELOW THE TABLE CREATION:
+            try {
+                st.execute("ALTER TABLE school_settings ADD COLUMN school_name TEXT DEFAULT 'Greenfield High School'");
+                st.execute("ALTER TABLE school_settings ADD COLUMN school_email TEXT DEFAULT 'info@greenfield.edu.gh'");
+                st.execute("ALTER TABLE school_settings ADD COLUMN school_address TEXT DEFAULT 'Koforidua, Ghana'");
+                st.execute("ALTER TABLE school_settings ADD COLUMN school_logo_path TEXT");
+            } catch (SQLException e) { /* Ignore if columns already exist */ }
+
+            st.execute("CREATE TABLE IF NOT EXISTS report_card_remarks ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    + "student_id INTEGER NOT NULL REFERENCES students(id),"
+                    + "term INTEGER NOT NULL,"
+                    + "academic_year TEXT NOT NULL,"
+                    + "teacher_remark TEXT,"
+                    + "headmaster_remark TEXT,"
+                    + "UNIQUE(student_id, term, academic_year))");
+
             seed(conn);
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialize database", e);

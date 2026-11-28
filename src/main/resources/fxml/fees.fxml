@@ -2,34 +2,80 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.FeeController" spacing="15" style="-fx-padding: 20;">
+      fx:controller="com.school.controllers.FeeController" spacing="20">
 
-    <Label text="Fee Management" styleClass="module-title"/>
-
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Search Student:" style="-fx-font-weight: bold;"/>
-        <TextField fx:id="searchField" promptText="Find a student..." prefWidth="300"/>
+    <!-- 1. STATS ROW -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="🧾" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Total Billed" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblTotalBilled" text="GH₵0.00" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="💰" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Collected" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblCollected" text="GH₵0.00" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="⚠️" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Outstanding" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblOutstanding" text="GH₵0.00" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="📈" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Collection Rate" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblRate" text="0%" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+            </VBox>
+        </HBox>
     </HBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Label text="Class:"/>
-        <ChoiceBox fx:id="classChoice" prefWidth="150"/>
-        <Label fx:id="activeSessionLabel" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
-    </HBox>
+    <!-- 2. MAIN SPLIT VIEW -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
 
-    <TableView fx:id="feeTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colName" text="Student Name" prefWidth="250"/>
-            <TableColumn fx:id="colDue" text="Amount Due" prefWidth="120"/>
-            <TableColumn fx:id="colPaid" text="Amount Paid" prefWidth="120"/>
-            <TableColumn fx:id="colBalance" text="Balance" prefWidth="120"/>
-            <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
-        </columns>
-    </TableView>
+        <!-- Left: Recent Payments Table -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Recent Fee Payments" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label text="Select Class:" style="-fx-text-fill: #64748b;"/>
+                <ComboBox fx:id="classChoice" prefWidth="150" promptText="All Classes"/>
+            </HBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Button text="Generate Term Bills" onAction="#handleGenerateBills" style="-fx-background-color: #f39c12; -fx-padding: 10 20;"/>
-        <Button text="Record Payment" onAction="#handleRecordPayment" style="-fx-background-color: #27ae60; -fx-padding: 10 20;"/>
-        <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="feeTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colName" text="Student Name" prefWidth="200"/>
+                    <TableColumn fx:id="colDue" text="Amount Due" prefWidth="100"/>
+                    <TableColumn fx:id="colPaid" text="Amount Paid" prefWidth="100"/>
+                    <TableColumn fx:id="colBalance" text="Balance" prefWidth="100"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right: Quick Actions -->
+        <VBox styleClass="card" prefWidth="300" spacing="15">
+            <Label text="Quick Actions" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Button text="Generate Term Bills" onAction="#handleGenerateBills" maxWidth="Infinity"
+                    style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-padding: 15; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button text="Record Payment" onAction="#handleRecordPayment" maxWidth="Infinity"
+                    style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-padding: 15; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button text="Set Term Fees" onAction="#handleFeeSetup" maxWidth="Infinity"
+                    style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-text-fill: #1e293b; -fx-padding: 15; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <Label fx:id="activeSessionLabel" text="Session: 2026/2027 (Term 1)" style="-fx-text-fill: #64748b; -fx-font-weight: bold;"/>
+            <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
+        </VBox>
     </HBox>
 </VBox>

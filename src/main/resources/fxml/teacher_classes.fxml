@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.TeacherClassesController" spacing="20" style="-fx-padding: 20;">
+
+    <!-- LEFT: Assigned Classes List -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <Label text="My Assigned Classes" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Active JHS &amp; Primary" style="-fx-text-fill: #64748b;"/>
+
+        <TableView fx:id="classTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colClass" text="Class" prefWidth="100"/>
+                <TableColumn fx:id="colStudents" text="Students" prefWidth="100"/>
+                <TableColumn fx:id="colSubjects" text="Subjects Taught" prefWidth="200"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="250"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- RIGHT: Classes Overview Stats & Quick Links -->
+    <VBox styleClass="card" prefWidth="300" spacing="20">
+        <Label text="Classes Overview" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Total Active Classes" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblTotalClasses" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+
+        <Separator/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label text="Total Students Taught" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblTotalStudents" text="0" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Quick Links -->
+        <Label text="Quick Links" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 20 0 0 0;"/>
+
+        <Button text="➕ View Roster" onAction="#handleViewRoster" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-text-fill: #1e293b; -fx-padding: 10; -fx-cursor: hand;"/>
+        <Button text="📄 Generate Attendance Report" onAction="#handleAttendanceReport" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-text-fill: #1e293b; -fx-padding: 10; -fx-cursor: hand;"/>
+        <Button text="📤 Export Roster (PDF)" onAction="#handleExportPdf" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-text-fill: #1e293b; -fx-padding: 10; -fx-cursor: hand;"/>
+    </VBox>
+</HBox>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.TeachingScheduleController" spacing="20" style="-fx-padding: 20;">
+
+    <!-- Day Selector Pills -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Monday" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 8 20;"/>
+        <Button text="Tuesday" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 20;"/>
+        <Button text="Wednesday" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 20;"/>
+        <Button text="Thursday" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 20;"/>
+        <Button text="Friday" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 8 20;"/>
+    </HBox>
+
+    <!-- Stat Cards Row -->
+    <HBox spacing="15">
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <VBox>
+                <Label text="Weekly Periods" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label text="18" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="🕒" style="-fx-font-size: 30px;"/>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <VBox>
+                <Label text="Today's Periods" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label text="4" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="📅" style="-fx-font-size: 30px;"/>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <VBox>
+                <Label text="Active Rooms" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label text="4" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="🏫" style="-fx-font-size: 30px;"/>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <VBox>
+                <Label text="Total Hours" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label text="18 hrs" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="⏳" style="-fx-font-size: 30px;"/>
+        </HBox>
+    </HBox>
+
+    <!-- Main Content -->
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Left: Today's Schedule Table -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="10">
+            <Label text="Today's Teaching Schedule (Monday)" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TableView VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="Time" prefWidth="150"/>
+                    <TableColumn text="Class" prefWidth="100"/>
+                    <TableColumn text="Subject" prefWidth="150"/>
+                    <TableColumn text="Room" prefWidth="100"/>
+                    <TableColumn text="Status" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right: Weekly Timetable Grid -->
+        <VBox styleClass="card" prefWidth="300" spacing="15">
+            <Label text="Weekly Timetable Grid" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <VBox spacing="5">
+                <Label text="Mon: 4 Periods" style="-fx-font-weight: bold;"/>
+                <Label text="Mathematics | English | Science | ICT" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Tue: 3 Periods" style="-fx-font-weight: bold;"/>
+                <Label text="Mathematics | Science | ICT" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Wed: 4 Periods" style="-fx-font-weight: bold;"/>
+                <Label text="English | Mathematics | Science | ICT" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Thu: 4 Periods" style="-fx-font-weight: bold;"/>
+                <Label text="Mathematics | English | Science | ICT" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+            <VBox spacing="5">
+                <Label text="Fri: 3 Periods" style="-fx-font-weight: bold;"/>
+                <Label text="Mathematics | English | Science" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+            </VBox>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="🖨️ View Full Week PDF" maxWidth="Infinity" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-text-fill: #1e293b; -fx-font-weight: bold; -fx-padding: 10;"/>
+        </VBox>
+    </HBox>
+</VBox>

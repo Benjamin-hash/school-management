@@ -1,28 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.HomeroomController" spacing="15" style="-fx-padding: 20;">
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.HomeroomController" spacing="20" style="-fx-padding: 20;">
 
-    <Label text="Homeroom Teacher Assignment" styleClass="module-title"/>
-    <Label text="Perfect for Primary, Nursery, and KG. Assigning a Homeroom Teacher automatically gives them access to grade ALL subjects for that class." styleClass="module-note"/>
+    <!-- LEFT: PRIMARY SECTION -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Primary Section" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label text="Basic 1 to Basic 6" style="-fx-text-fill: #64748b;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Primary Setup" onAction="#handlePrimarySetup" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Label text="Select Class:"/>
-        <ChoiceBox fx:id="classChoice" prefWidth="150"/>
+        <!-- Stats Row -->
+        <HBox spacing="20" style="-fx-padding: 10 0 10 0; -fx-border-color: transparent transparent #e2e8f0 transparent; -fx-border-width: 0 0 1 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="👨‍🎓" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Active Students:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblPrimaryStudents" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="📖" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Subjects:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblPrimarySubjects" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </HBox>
 
-        <Label text="Select Teacher:"/>
-        <ChoiceBox fx:id="teacherChoice" prefWidth="200"/>
+        <!-- Table -->
+        <TableView fx:id="primaryTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPriClass" text="Class" prefWidth="100"/>
+                <TableColumn fx:id="colPriCount" text="Student Count" prefWidth="120"/>
+                <TableColumn fx:id="colPriTeacher" text="Class Teacher" prefWidth="150"/>
+                <TableColumn fx:id="colPriAction" text="Action" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </VBox>
 
-        <Button text="Assign Homeroom Teacher" onAction="#handleSave" style="-fx-background-color: #8e44ad;"/>
-    </HBox>
+    <!-- RIGHT: JHS SECTION -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="JHS Section" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Label text="JHS 1 to JHS 3" style="-fx-text-fill: #64748b;"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="JHS Setup" onAction="#handleJhsSetup" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
 
-    <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
+        <!-- Stats Row -->
+        <HBox spacing="20" style="-fx-padding: 10 0 10 0; -fx-border-color: transparent transparent #e2e8f0 transparent; -fx-border-width: 0 0 1 0;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="👨‍🎓" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Active Students:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblJhsStudents" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="📖" style="-fx-font-size: 24px;"/>
+                <VBox>
+                    <Label text="Subjects:" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label fx:id="lblJhsSubjects" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                </VBox>
+            </HBox>
+        </HBox>
 
-    <TableView fx:id="homeroomTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colClass" text="Class Name" prefWidth="250"/>
-            <TableColumn fx:id="colTeacher" text="Homeroom Teacher" prefWidth="300"/>
-        </columns>
-    </TableView>
-</VBox>
+        <!-- Table -->
+        <TableView fx:id="jhsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colJhsClass" text="Class" prefWidth="100"/>
+                <TableColumn fx:id="colJhsCount" text="Student Count" prefWidth="120"/>
+                <TableColumn fx:id="colJhsTeacher" text="Class Teacher" prefWidth="150"/>
+                <TableColumn fx:id="colJhsAction" text="Action" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </VBox>
+</HBox>

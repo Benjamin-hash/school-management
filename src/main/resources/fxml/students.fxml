@@ -2,35 +2,67 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.StudentsController" spacing="10" style="-fx-padding: 10;">
+      fx:controller="com.school.controllers.StudentsController" spacing="20">
 
-    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 10 0;">
-        <Label text="Search Student:" style="-fx-font-weight: bold;"/>
-        <TextField fx:id="searchField" promptText="Type name or email..." prefWidth="300"/>
+    <!-- Top Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search by name or ID..." prefWidth="350" style="-fx-background-radius: 20; -fx-padding: 10 15;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add Student" onAction="#handleAdd" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 16; -fx-font-weight: bold;"/>
     </HBox>
 
-    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colFirstName" text="First Name" prefWidth="150"/>
-            <TableColumn fx:id="colLastName" text="Last Name" prefWidth="150"/>
-            <TableColumn fx:id="colClassName" text="Class" prefWidth="100"/>
-        </columns>
-    </TableView>
-    <GridPane hgap="10" vgap="10">
-        <TextField fx:id="firstNameField" promptText="First Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="lastNameField" promptText="Last Name" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-        <TextField fx:id="emailField" promptText="Email" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <TextField fx:id="phoneField" promptText="Phone" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-        <TextField fx:id="dobField" promptText="DOB (YYYY-MM-DD)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <ChoiceBox fx:id="classChoice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-    </GridPane>
-    <HBox spacing="10">
-        <Button text="Add" onAction="#handleAdd"/>
-        <Button text="Update" onAction="#handleUpdate"/>
-        <Button text="Delete" onAction="#handleDelete"/>
-        <Button text="Clear" onAction="#handleClear"/>
-        <Button text="Transfer Class" onAction="#handleTransfer" style="-fx-background-color: #e67e22;"/>
-
-        <Button text="Clear" onAction="#handleClear"/>
+    <!-- Stat Cards -->
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="👨‍🎓" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Total Students" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblTotalStudents" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="🏫" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Active JHS" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblActiveJhs" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="🏫" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Active Primary" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblActivePrimary" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #8b5cf6;"/>
+            </VBox>
+        </HBox>
+        <HBox styleClass="stat-box" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="10">
+            <Label text="💰" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="Owing Fees" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                <Label fx:id="lblOwingFees" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #ef4444;"/>
+            </VBox>
+        </HBox>
     </HBox>
+
+    <!-- Main Table Card -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
+        <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="120"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="colLevel" text="Level" prefWidth="150"/>
+                <TableColumn fx:id="colClass" text="Class" prefWidth="120"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                <TableColumn fx:id="colActions" text="Actions" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+        <!-- Footer -->
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+            <Label fx:id="lblPagination" text="Showing 0 to 0 of 0 students" style="-fx-text-fill: #64748b;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Previous" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8; -fx-cursor: hand;"/>
+            <Button text="1" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 4; -fx-padding: 4 10;"/>
+            <Button text="Next" style="-fx-background-color: transparent; -fx-text-fill: #1e293b; -fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
 </VBox>

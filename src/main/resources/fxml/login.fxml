@@ -1,31 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 <StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="com.school.controllers.LoginController"
-           stylesheets="@../css/style.css.bak" style="-fx-background-color: #f8fafc;">
+           stylesheets="@../css/custom.css" style="-fx-background-color: #f8fafc;">
 
-    <VBox alignment="CENTER" spacing="15.0" maxWidth="350" maxHeight="400"
-          style="-fx-background-color: white; -fx-padding: 40; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 10);">
+    <VBox alignment="CENTER" spacing="15.0" maxWidth="380" maxHeight="500"
+          style="-fx-background-color: white; -fx-padding: 40 30 40 30; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 20, 0, 0, 10);">
 
-        <Label text="Welcome Back" styleClass="app-title"/>
+        <!-- DYNAMIC LOGO & NAME -->
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 0 0 10 0;">
+            <ImageView fx:id="schoolLogoView" fitHeight="120" fitWidth="120" preserveRatio="true"/>
+            <Label alignment="CENTER" fx:id="schoolNameLabel" text="School Management System"
+                   style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #1e293b; -fx-text-alignment: center;"
+                   wrapText="true" maxWidth="300"/>
+        </VBox>
+
+        <Label text="Welcome Back" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
         <Label text="Sign in to continue to your dashboard." styleClass="module-note" style="-fx-padding: 0 0 10 0;"/>
 
         <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity">
             <Label text="Username" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
-            <TextField fx:id="usernameField" promptText="admin or teacher" maxWidth="Infinity"/>
+            <TextField fx:id="usernameField" promptText="Enter username" maxWidth="Infinity"/>
         </VBox>
 
         <VBox spacing="5" alignment="CENTER_LEFT" maxWidth="Infinity">
             <Label text="Password" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
-            <PasswordField fx:id="passwordField" promptText="••••••••" onAction="#handleLogin" maxWidth="Infinity"/>
+            <PasswordField fx:id="passwordField" promptText="Enter password" onAction="#handleLogin" maxWidth="Infinity"/>
         </VBox>
 
         <Label fx:id="errorLabel" styleClass="error-label"/>
 
-        <Button text="Login" onAction="#handleLogin" defaultButton="true" maxWidth="Infinity" style="-fx-padding: 10; -fx-font-size: 14px;"/>
+        <Button text="Login" onAction="#handleLogin" defaultButton="true" maxWidth="Infinity" style="-fx-padding: 10; -fx-font-size: 14px; -fx-font-weight: bold; -fx-background-color: #3b82f6; -fx-text-fill: white; -fx-background-radius: 8;"/>
     </VBox>
-
 
 </StackPane>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.AnnouncementsController" spacing="20" style="-fx-padding: 20;">
+
+    <!-- LEFT: Create Notice -->
+    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="15">
+        <HBox alignment="CENTER_LEFT">
+            <Label text="Create Class Notice" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label text="📢" style="-fx-font-size: 24px;"/>
+        </HBox>
+
+        <VBox spacing="5">
+            <Label text="Notice Title" style="-fx-font-weight: bold;"/>
+            <TextField promptText="Enter title..."/>
+        </VBox>
+
+        <HBox spacing="15">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Target Class" style="-fx-font-weight: bold;"/>
+                <ComboBox maxWidth="Infinity" promptText="Select Class"/>
+            </VBox>
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Priority" style="-fx-font-weight: bold;"/>
+                <ComboBox maxWidth="Infinity" promptText="Select Priority"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="5" VBox.vgrow="ALWAYS">
+            <Label text="Message" style="-fx-font-weight: bold;"/>
+            <TextArea promptText="Type your announcement here..." VBox.vgrow="ALWAYS" style="-fx-background-radius: 8;"/>
+        </VBox>
+
+        <Button text="Post Notice" maxWidth="Infinity" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;"/>
+    </VBox>
+
+    <!-- RIGHT: Recent Notices -->
+    <VBox styleClass="card" prefWidth="500" spacing="15">
+        <Label text="Recent Notices" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+        <!-- Filter Tabs -->
+        <HBox spacing="10">
+            <Button text="All" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20;"/>
+            <Button text="School-wide" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-background-radius: 20;"/>
+            <Button text="My Classes" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20;"/>
+            <Button text="Archived" style="-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 20; -fx-background-radius: 20;"/>
+        </HBox>
+
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+            <VBox spacing="15">
+
+                <!-- Notice 1 -->
+                <VBox spacing="5" style="-fx-padding: 15; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 0 4; -fx-background-color: #f8fafc;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Term 1 Exam Marks Submission Deadline" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="Pinned" style="-fx-background-color: #854d0e; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8; -fx-font-size: 10px;"/>
+                        <Label text="Important" style="-fx-background-color: #991b1b; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8; -fx-font-size: 10px;"/>
+                    </HBox>
+                    <Label text="Admin • Nov 22, 2026" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label text="All teachers must submit Term 1 exam marks before Nov 28..." style="-fx-text-fill: #334155;"/>
+                </VBox>
+
+                <!-- Notice 2 -->
+                <VBox spacing="5" style="-fx-padding: 15; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 0 4; -fx-background-color: #f8fafc;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Staff Meeting: Friday, Nov 27 @ 2:00 PM" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="Urgent" style="-fx-background-color: #991b1b; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8; -fx-font-size: 10px;"/>
+                        <Label text="Unread" style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8; -fx-font-size: 10px;"/>
+                    </HBox>
+                    <Label text="Admin • Nov 21, 2026" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label text="Brief staff briefing in the main hall. Attendance is mandatory..." style="-fx-text-fill: #334155;"/>
+                </VBox>
+
+                <!-- Notice 3 -->
+                <VBox spacing="5" style="-fx-padding: 15; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 0 4; -fx-background-color: #f8fafc;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Revision Materials Upload for JHS 1" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                        <Label text="JHS 1" style="-fx-background-color: #475569; -fx-text-fill: white; -fx-background-radius: 10; -fx-padding: 2 8; -fx-font-size: 10px;"/>
+                    </HBox>
+                    <Label text="Thomas Akrofi • Nov 18, 2026" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                    <Label text="Mathematics revision sheets have been uploaded for JHS 1..." style="-fx-text-fill: #334155;"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</HBox>

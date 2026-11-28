@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.school.controllers.StudentDialogController"
+      spacing="15" style="-fx-padding: 25; -fx-background-color: white;">
+
+    <Label fx:id="dialogTitle" text="Admit New Student" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="15">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Student ID"/>
+            <TextField fx:id="idField" editable="false" style="-fx-background-color: #f1f5f9;"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Status"/>
+            <ComboBox fx:id="statusChoice" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="15">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="First Name"/>
+            <TextField fx:id="firstNameField" promptText="e.g. Benjamin"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Last Name"/>
+            <TextField fx:id="lastNameField" promptText="e.g. Kotey"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="15">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Email Address"/>
+            <TextField fx:id="emailField" promptText="student@school.edu"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Phone Number"/>
+            <TextField fx:id="phoneField" promptText="e.g. 0244 000 000"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="15">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Date of Birth"/>
+            <DatePicker fx:id="dobField" maxWidth="Infinity"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Level"/>
+            <ComboBox fx:id="levelChoice" maxWidth="Infinity" promptText="Select Level"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Class"/>
+            <ComboBox fx:id="classChoice" maxWidth="Infinity" promptText="Select Class"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: red;"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 15 0 0 0;">
+        <Button text="Cancel" onAction="#handleCancel" style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-padding: 8 16;"/>
+        <Button text="Save Student" onAction="#handleSave" style="-fx-background-color: #1e293b; -fx-text-fill: white; -fx-padding: 8 16;"/>
+    </HBox>
+</VBox>

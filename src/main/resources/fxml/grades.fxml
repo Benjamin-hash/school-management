@@ -1,32 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.school.controllers.GradeController" spacing="15" style="-fx-padding: 15;">
+      fx:controller="com.school.controllers.GradeController" spacing="20" style="-fx-padding: 20;">
 
-    <Label text="Grade Management" styleClass="module-title"/>
+    <!-- Top Selection Bar -->
+    <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
+        <VBox spacing="5">
+            <Label text="Class" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="classChoice" prefWidth="150" promptText="Select Class"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Subject" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="subjectChoice" prefWidth="180" promptText="Select Subject"/>
+        </VBox>
+        <VBox spacing="5">
+            <Label text="Term" style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+            <ComboBox fx:id="termChoice" prefWidth="100" promptText="Term 1"/>
+        </VBox>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Label text="Class:"/>
-        <ChoiceBox fx:id="classChoice" prefWidth="120"/>
-        <Label text="Subject:"/>
-        <ChoiceBox fx:id="subjectChoice" prefWidth="150"/>
-        <Label fx:id="activeSessionLabel" style="-fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+
+        <Button text="Save Marks" onAction="#handleSave" style="-fx-background-color: #0d9488; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;"/>
     </HBox>
 
-    <TableView fx:id="gradeTable" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="colName" text="Student Name" prefWidth="300" editable="false"/>
-            <TableColumn fx:id="colScore" text="Score (0-100)" prefWidth="200"/>
-        </columns>
-        <placeholder>
-            <Label text="Select a class and subject to load students."/>
-        </placeholder>
-    </TableView>
+    <!-- Main Grade Entry Table -->
+    <VBox styleClass="card" VBox.vgrow="ALWAYS" spacing="10">
+        <Label text="Grade Entry" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 10 0 0 10;"/>
 
-    <HBox spacing="15" alignment="CENTER_LEFT">
-        <Button text="Save Grades" onAction="#handleSave" style="-fx-background-color: #27ae60;"/>
-        <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
-    </HBox>
+        <TableView fx:id="gradeTable" VBox.vgrow="ALWAYS" editable="true">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="120" editable="false"/>
+                <TableColumn fx:id="colName" text="Student Name" prefWidth="220" editable="false"/>
+                <TableColumn fx:id="colClassScore" text="Class Score (30%)" prefWidth="130"/>
+                <TableColumn fx:id="colExamScore" text="Exam Score (70%)" prefWidth="130"/>
+                <TableColumn fx:id="colTotal" text="Total (100%)" prefWidth="120" editable="false"/>
+                <TableColumn fx:id="colGrade" text="Grade" prefWidth="100" editable="false"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_LEFT" style="-fx-padding: 10;">
+            <Label fx:id="msgLabel" style="-fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
 </VBox>

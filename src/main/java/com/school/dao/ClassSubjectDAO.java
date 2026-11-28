@@ -13,7 +13,7 @@ public class ClassSubjectDAO {
     // 1. Get ALL assignments (This is the base method we know works)
     public static List<ClassSubject> getAll() {
         List<ClassSubject> list = new ArrayList<>();
-        String sql = "SELECT cs.id, c.name AS c_name, s.name AS s_name, t.first_name || ' ' || t.last_name AS t_name " +
+        String sql = "SELECT cs.id, cs.class_id, c.name AS c_name, s.name AS s_name, t.first_name || ' ' || t.last_name AS t_name " +
                 "FROM class_subjects cs " +
                 "JOIN classes c ON c.id = cs.class_id " +
                 "JOIN subjects s ON s.id = cs.subject_id " +
@@ -22,7 +22,34 @@ public class ClassSubjectDAO {
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                list.add(new ClassSubject(rs.getInt("id"), rs.getString("c_name"), rs.getString("s_name"), rs.getString("t_name")));
+                // Updated constructor
+                list.add(new ClassSubject(
+                        rs.getInt("id"), rs.getInt("class_id"),
+                        rs.getString("c_name"), rs.getString("s_name"), rs.getString("t_name")
+                ));
+            }
+        } catch (SQLException e) { e.printStackTrace(); }
+        return list;
+    }
+
+    public static List<ClassSubject> getSubjectsForClass(int classId) {
+        List<ClassSubject> list = new ArrayList<>();
+        String sql = "SELECT cs.id, cs.class_id, c.name AS c_name, s.name AS s_name, t.first_name || ' ' || t.last_name AS t_name " +
+                "FROM class_subjects cs " +
+                "JOIN classes c ON c.id = cs.class_id " +
+                "JOIN subjects s ON s.id = cs.subject_id " +
+                "JOIN teachers t ON t.id = cs.teacher_id " +
+                "WHERE cs.class_id = ?";
+        try (Connection conn = Database.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, classId);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                // Updated constructor
+                list.add(new ClassSubject(
+                        rs.getInt("id"), rs.getInt("class_id"),
+                        rs.getString("c_name"), rs.getString("s_name"), rs.getString("t_name")
+                ));
             }
         } catch (SQLException e) { e.printStackTrace(); }
         return list;
