@@ -74,38 +74,25 @@ public class DashboardController {
         addMenuItem("Dashboard", this::showDashboard);
 
         if (isAdmin()) {
-            addMenuItem("Students", () -> loadView("/fxml/students.fxml", null));
-            addMenuItem("Teachers", () -> loadView("/fxml/teachers.fxml", null));
+            addMenuItem("Students", () -> loadView("/fxml/students.fxml", c -> { if(c instanceof StudentsController) ((StudentsController)c).setCurrentUser(currentUser);}));
+            addMenuItem("Teachers", () -> loadView("/fxml/teachers.fxml", c -> { if(c instanceof TeacherController) ((TeacherController)c).setCurrentUser(currentUser);}));
             addMenuItem("Classes & Subjects", () -> loadView("/fxml/academic_setup.fxml", null));
-            addMenuItem("Fees & Billing", () -> loadView("/fxml/fees.fxml", c -> {
-                if (c instanceof FeeController) {
-                    ((FeeController) c).setCurrentUser(currentUser);
-                }
-            }));
-            addMenuItem("Report Cards", () -> loadView("/fxml/report_card.fxml", c -> {
-                if (c instanceof ReportCardController) {
-                    ((ReportCardController) c).setCurrentUser(currentUser); // <--- Must be here
-                }
-            }));
+            addMenuItem("Fees & Billing", () -> loadView("/fxml/fees.fxml", c -> { if(c instanceof FeeController) ((FeeController)c).setCurrentUser(currentUser);}));
+            addMenuItem("Report Cards", () -> loadView("/fxml/report_card.fxml", c -> { if(c instanceof ReportCardController) ((ReportCardController)c).setCurrentUser(currentUser);}));
             addMenuItem("Settings", () -> loadView("/fxml/settings.fxml", null));
-            addMenuItem("Audit Logs", () -> loadView("/fxml/audit_logs.fxml", null));
+
+            // REMOVED: Announcements and Audit Logs from the top menu.
+            // They are now accessible via Dashboard Shortcuts and Settings.
+
         } else {
-            // TEACHER PORTAL MENU
+            // TEACHER MENU
             //addMenuItem("Dashboard", this::showDashboard);
-            addMenuItem("My Classes", () -> loadView("/fxml/teacher_classes.fxml", c -> {
-                if (c instanceof TeacherClassesController) {
-                    ((TeacherClassesController) c).setCurrentUser(currentUser);
-                }
-            }));
+            addMenuItem("My Classes", () -> loadView("/fxml/teacher_classes.fxml", c -> { if(c instanceof TeacherClassesController) ((TeacherClassesController)c).setCurrentUser(currentUser);}));
             addMenuItem("Mark Attendance", this::showAttendance);
             addMenuItem("Enter Grades", this::showGrades);
-            addMenuItem("Report Cards", () -> loadView("/fxml/report_card.fxml", c -> {
-                if (c instanceof ReportCardController) {
-                    ((ReportCardController) c).setCurrentUser(currentUser); // <--- Must be here
-                }
-            }));
-            addMenuItem("Teaching Schedule", () -> loadView("/fxml/teaching_schedule.fxml", null));
-            addMenuItem("Announcements", () -> loadView("/fxml/announcements.fxml", null));
+            addMenuItem("Report Cards", () -> loadView("/fxml/report_card.fxml", c -> { if(c instanceof ReportCardController) ((ReportCardController)c).setCurrentUser(currentUser);}));
+           // addMenuItem("Teaching Schedule", () -> loadView("/fxml/teaching_schedule.fxml", null));
+            addMenuItem("Announcements", () -> loadView("/fxml/announcements.fxml", c -> { if(c instanceof AnnouncementsController) ((AnnouncementsController)c).setCurrentUser(currentUser);}));
         }
     }
 
@@ -169,6 +156,7 @@ public class DashboardController {
 
     private void showDashboard() {
         if (isAdmin()) {
+            // --- ADMIN DASHBOARD ---
             String activeYear = com.school.dao.SettingsDAO.getActiveYear();
             int activeTerm = com.school.dao.SettingsDAO.getActiveTerm();
 
@@ -178,7 +166,6 @@ public class DashboardController {
             Label sessionSub = new Label("Current Session: " + activeYear + " (Term " + activeTerm + ")");
             sessionSub.setStyle("-fx-font-size: 14px; -fx-text-fill: #64748b;");
 
-            // --- 1. TOP STATS BAR ---
             int totalStudents = com.school.dao.StudentDAO.count();
             int totalTeachers = com.school.dao.TeacherDAO.count();
             int totalClasses = com.school.dao.ClassDAO.getAll().size();
@@ -198,7 +185,6 @@ public class DashboardController {
                     createStatBlock("💵", "Term Billed", "GH₵" + String.format("%.2f", billed))
             );
 
-            // --- 2. BOTTOM CARDS ROW ---
             HBox bottomRow = new HBox(20);
             bottomRow.setAlignment(javafx.geometry.Pos.CENTER);
 
@@ -217,7 +203,7 @@ public class DashboardController {
             feeCard.getStyleClass().add("card");
             feeCard.setPrefWidth(350);
 
-            // Card B: Attendance (UPDATED LOOK)
+            // Card B: Attendance
             int[] attStats = com.school.dao.AttendanceDAO.getSchoolAttendanceStats();
 
             VBox attCard = new VBox(15);
@@ -234,7 +220,7 @@ public class DashboardController {
 
             attCard.getChildren().addAll(attTitle, presentBox, absentBox, lateBox);
 
-            // Card C: Shortcuts (VERTICAL QUEUE FORM)
+            // Card C: Shortcuts (VERTICAL QUEUE)
             VBox shortcutCard = new VBox(15);
             shortcutCard.getStyleClass().add("card");
             shortcutCard.setPrefWidth(350);
@@ -243,36 +229,36 @@ public class DashboardController {
             Label shortTitle = new Label("Academic & Admin Shortcuts");
             shortTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
 
-            VBox shortcuts = new VBox(10); // Changed to VBox
+            VBox shortcuts = new VBox(10);
 
-            // 1. Fee Setup (Orange)
             Button btnFee = createShortcutBtn("💰 Fee Setup", "/fxml/fee_structures.fxml");
             btnFee.setStyle("-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
 
-            // 2. Announcements (Blue)
             Button btnAnnounce = createShortcutBtn("📢 Announcements", "/fxml/announcements.fxml");
             btnAnnounce.setStyle("-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
 
-            // 3. Report Cards (Purple)
-            Button btnReports = createShortcutBtn("📄 Report Cards", "/fxml/report_card.fxml");
-            btnReports.setStyle("-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
+            Button btnUsers = new Button("👥 User Accounts");
+            btnUsers.setStyle("-fx-background-color: #8b5cf6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
+            btnUsers.setMaxWidth(Double.MAX_VALUE);
+            btnUsers.setOnAction(e -> loadView("/fxml/user_accounts.fxml", c -> {
+                if (c instanceof UserAccountController) ((UserAccountController) c).setCurrentUser(currentUser);
+            }));
 
-            // 4. Audit Logs (Dark Slate)
             Button btnAudit = createShortcutBtn("🔒 Audit Logs", "/fxml/audit_logs.fxml");
             btnAudit.setStyle("-fx-background-color: #475569; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;");
 
-            shortcuts.getChildren().addAll(btnFee, btnAnnounce, btnReports, btnAudit);
+            shortcuts.getChildren().addAll(btnFee, btnAnnounce, btnUsers, btnAudit);
             shortcutCard.getChildren().addAll(shortTitle, shortcuts);
 
             bottomRow.getChildren().addAll(feeCard, attCard, shortcutCard);
-            // --- 3. ASSEMBLE ---
-            VBox dashboardContent = new VBox(20, heading, sessionSub, statBar, bottomRow);
-            dashboardContent.setPadding(new javafx.geometry.Insets(20));
 
-            ScrollPane scrollPane = new ScrollPane(dashboardContent);
-            scrollPane.setFitToWidth(true);
-            scrollPane.setStyle("-fx-background-color: transparent;");
-            contentArea.setCenter(scrollPane);
+            VBox adminContent = new VBox(20, heading, sessionSub, statBar, bottomRow);
+            adminContent.setPadding(new javafx.geometry.Insets(20));
+
+            ScrollPane adminScroll = new ScrollPane(adminContent);
+            adminScroll.setFitToWidth(true);
+            adminScroll.setStyle("-fx-background-color: transparent;");
+            contentArea.setCenter(adminScroll);
 
         } else {
             // --- TEACHER DASHBOARD ---
@@ -282,75 +268,56 @@ public class DashboardController {
             Label subHeading = new Label("Welcome back, " + currentUser.getUsername());
             subHeading.setStyle("-fx-font-size: 14px; -fx-text-fill: #64748b;");
 
-            HBox statCards = new HBox(15);
             int myStudentCount = TeacherDAO.getStudentCountForTeacher(currentUser.getTeacherId());
             int myClasses = TeacherDAO.getClassesForTeacher(currentUser.getTeacherId()).size();
-            int pendingGrades = 2; // Hardcoded for mockup
 
+            HBox statCards = new HBox(15);
+            statCards.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
             statCards.getChildren().addAll(
                     createDashboardCard("My Classes", String.valueOf(myClasses), "🏫", "#3b82f6"),
                     createDashboardCard("My Students", String.valueOf(myStudentCount), "👨‍🎓", "#9b59b6"),
-                    createDashboardCard("Total Subjects", "5", "📖", "#10b981"),
-                    createDashboardCard("Pending Grading", String.valueOf(pendingGrades), "⚠️", "#ef4444")
+                    createDashboardCard("Today's Attendance", "Pending", "✅", "#f39c12")
             );
 
-            // Hardcoded Schedule Table to match mockup
-            TableView<String[]> scheduleTable = new TableView<>();
-            TableColumn<String[], String> colTime = new TableColumn<>("Time");
-            colTime.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue()[0]));
-            TableColumn<String[], String> colClass = new TableColumn<>("Class");
-            colClass.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue()[1]));
-            TableColumn<String[], String> colSubj = new TableColumn<>("Subject");
-            colSubj.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue()[2]));
-            TableColumn<String[], String> colStatus = new TableColumn<>("Status");
-            colStatus.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue()[3]));
+            // DYNAMIC ANNOUNCEMENTS FEED
+            VBox announcementsCard = new VBox(10);
+            announcementsCard.getStyleClass().add("card");
+            announcementsCard.setPadding(new javafx.geometry.Insets(15));
 
-            scheduleTable.getColumns().addAll(colTime, colClass, colSubj, colStatus);
+            Label annTitle = new Label("Recent School Notices");
+            annTitle.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
+            announcementsCard.getChildren().add(annTitle);
 
-            // Add this after the scheduleTable in the Teacher Dashboard
-            HBox quickLinks = new HBox(10);
-            quickLinks.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-            quickLinks.setPadding(new javafx.geometry.Insets(10, 0, 0, 0));
+            java.util.List<com.school.models.Announcement> notices = com.school.dao.AnnouncementDAO.getAll();
+            if (notices.isEmpty()) {
+                announcementsCard.getChildren().add(new Label("No recent announcements."));
+            } else {
+                for (int i = 0; i < Math.min(3, notices.size()); i++) {
+                    com.school.models.Announcement a = notices.get(i);
 
-            Button btnMyClasses = new Button("My Classes");
-            btnMyClasses.setStyle("-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;");
-            btnMyClasses.setOnAction(e -> loadView("/fxml/teacher_classes.fxml", c -> { if(c instanceof TeacherClassesController) ((TeacherClassesController)c).setCurrentUser(currentUser); }));
+                    Label nTitle = new Label("📌 " + a.getTitle());
+                    nTitle.setStyle("-fx-font-weight: bold; -fx-text-fill: #1e293b;");
 
-            Button btnAttendance = new Button("Mark Attendance");
-            btnAttendance.setStyle("-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;");
-            btnAttendance.setOnAction(e -> loadView("/fxml/attendance.fxml", c -> { if(c instanceof AttendanceController) ((AttendanceController)c).setCurrentUser(currentUser); }));
+                    Label nMeta = new Label(a.getAuthorName() + " • " + a.getTimestamp() + " • Priority: " + a.getPriority());
+                    nMeta.setStyle("-fx-text-fill: #64748b; -fx-font-size: 11px;");
 
-            Button btnGrades = new Button("Enter Grades");
-            btnGrades.setStyle("-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;");
-            btnGrades.setOnAction(e -> loadView("/fxml/grades.fxml", c -> { if(c instanceof GradeController) ((GradeController)c).setCurrentUser(currentUser); }));
+                    Label nMsg = new Label(a.getMessage());
+                    nMsg.setWrapText(true);
+                    nMsg.setStyle("-fx-text-fill: #334155; -fx-font-size: 13px;");
 
-            Button btnAnnounce = new Button("Announcements");
-            btnAnnounce.setStyle("-fx-background-color: white; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-padding: 10 20; -fx-font-weight: bold; -fx-cursor: hand;");
-            btnAnnounce.setOnAction(e -> loadView("/fxml/announcements.fxml", null));
+                    VBox noticeBox = new VBox(3, nTitle, nMeta, nMsg);
+                    noticeBox.setStyle("-fx-padding: 10; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0;");
+                    announcementsCard.getChildren().add(noticeBox);
+                }
+            }
 
-            quickLinks.getChildren().addAll(btnMyClasses, btnAttendance, btnGrades, btnAnnounce);
-           // VBox dashboardContent = new VBox(15, heading, subHeading, statCards, scheduleCard, new Label("Quick Links"), quickLinks);
+            VBox teacherContent = new VBox(15, heading, subHeading, statCards, announcementsCard);
+            teacherContent.setPadding(new javafx.geometry.Insets(20));
 
-            ObservableList<String[]> scheduleData = FXCollections.observableArrayList(
-                    new String[]{"08:30 AM", "Basic 1", "English Language", "Completed"},
-                    new String[]{"09:30 AM", "JHS 1", "Integrated Science", "Ongoing"},
-                    new String[]{"11:00 AM", "Basic 3", "ICT", "Upcoming"},
-                    new String[]{"12:00 PM", "JHS 3", "Science", "Upcoming"}
-            );
-            scheduleTable.setItems(scheduleData);
-            scheduleTable.setPrefHeight(200);
-
-            VBox scheduleCard = new VBox(10, new Label("Today's Teaching Schedule"), scheduleTable);
-            scheduleCard.getStyleClass().add("card");
-            scheduleCard.setPadding(new javafx.geometry.Insets(15));
-
-            VBox dashboardContent = new VBox(15, heading, subHeading, statCards, scheduleCard);
-            dashboardContent.setPadding(new javafx.geometry.Insets(20));
-
-            ScrollPane scrollPane = new ScrollPane(dashboardContent);
-            scrollPane.setFitToWidth(true);
-            scrollPane.setStyle("-fx-background-color: transparent;");
-            contentArea.setCenter(scrollPane);
+            ScrollPane teacherScroll = new ScrollPane(teacherContent);
+            teacherScroll.setFitToWidth(true);
+            teacherScroll.setStyle("-fx-background-color: transparent;");
+            contentArea.setCenter(teacherScroll);
         }
     }
 

@@ -161,6 +161,15 @@ public class Database {
                     + "headmaster_remark TEXT,"
                     + "UNIQUE(student_id, term, academic_year))");
 
+            st.execute("CREATE TABLE IF NOT EXISTS announcements ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    + "title TEXT NOT NULL,"
+                    + "message TEXT NOT NULL,"
+                    + "target_class TEXT,"
+                    + "priority TEXT,"
+                    + "author_id INTEGER REFERENCES users(id),"
+                    + "timestamp TEXT DEFAULT (datetime('now', 'localtime')))");
+
             seed(conn);
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialize database", e);

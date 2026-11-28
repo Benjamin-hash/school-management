@@ -1,0 +1,17 @@
+End-User License Agreement (EULA) for School Management System
+
+Copyright (c) 2026 Benjamin
+
+1. GRANT OF LICENSE
+This software is licensed, not sold. You are granted a non-exclusive, non-transferable license to use this software for managing a single educational institution.
+
+2. RESTRICTIONS
+You may not reverse engineer, decompile, or disassemble the software. You may not distribute, sublicense, or rent the software to third parties without prior written consent.
+
+3. TERM AND TERMINATION
+This license is valid for the duration of your active subscription (Termly, Yearly, or Lifetime). The 8-month free trial is provided as-is.
+
+4. LIMITATION OF LIABILITY
+In no event shall the author be liable for any claim, damages, or other liability arising from the use of this software.
+
+By installing this software, you agree to these terms.
