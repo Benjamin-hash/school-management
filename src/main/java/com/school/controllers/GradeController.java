@@ -140,7 +140,7 @@ public class GradeController {
 
         for (GradeRecord record : gradeList) {
             // Save the TOTAL score to the database
-            GradeDAO.saveGrade(record.getStudentId(), s.getId(), term, year, record.getTotalScore(), currentUser.getId());
+            GradeDAO.saveGrade(record.getStudentId(), s.getId(), term, year, record.getClassScore(), record.getExamScore(), record.getTotalScore(), currentUser.getId());
 
             com.school.dao.AuditDAO.log(currentUser.getId(), "GRADE_UPDATE",
                     "Updated " + s.getName() + " total score for " + record.getStudentName() + " to " + record.getTotalScore());

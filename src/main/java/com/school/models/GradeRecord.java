@@ -11,14 +11,12 @@ public class GradeRecord {
     private final DoubleProperty examScore;
     private final DoubleProperty totalScore;
 
-    public GradeRecord(int studentId, String studentName, double score) {
+    public GradeRecord(int studentId, String studentName, double classScore, double examScore, double totalScore) {
         this.studentId = studentId;
         this.studentName = studentName;
-
-        // Split the existing DB score back into 30/70 for the UI
-        this.classScore = new SimpleDoubleProperty(score * 0.30);
-        this.examScore = new SimpleDoubleProperty(score * 0.70);
-        this.totalScore = new SimpleDoubleProperty(score);
+        this.classScore = new SimpleDoubleProperty(classScore);
+        this.examScore = new SimpleDoubleProperty(examScore);
+        this.totalScore = new SimpleDoubleProperty(totalScore);
     }
 
     public int getStudentId() { return studentId; }

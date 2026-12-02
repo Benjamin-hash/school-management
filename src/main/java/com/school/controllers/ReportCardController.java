@@ -26,7 +26,7 @@ public class ReportCardController {
 
     @FXML private TableView<ReportCardRow> reportTable;
     @FXML private TableColumn<ReportCardRow, String> colSubject, colGrade;
-    @FXML private TableColumn<ReportCardRow, Double> colClassScore, colExamScore, colTotal;
+    @FXML private TableColumn<ReportCardRow, String> colClassScore, colExamScore, colTotal;
 
     private User currentUser;
     private final ObservableList<ReportCardRow> reportList = FXCollections.observableArrayList();
@@ -42,12 +42,12 @@ public class ReportCardController {
         termChoice.setValue(SettingsDAO.getActiveTerm());
         schoolNameLabel.setText(com.school.dao.SettingsDAO.getSchoolName().toUpperCase());
 
+        // Format to exactly 1 decimal place
         colSubject.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().getSubjectName()));
-        colTotal.setCellValueFactory(cd -> new javafx.beans.property.SimpleObjectProperty<>(cd.getValue().getScore()));
+        colClassScore.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(String.format("%.1f", cd.getValue().getClassScore())));
+        colExamScore.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(String.format("%.1f", cd.getValue().getExamScore())));
+        colTotal.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(String.format("%.1f", cd.getValue().getTotalScore())));
         colGrade.setCellValueFactory(cd -> new javafx.beans.property.SimpleStringProperty(cd.getValue().getGradeLetter()));
-        colClassScore.setCellValueFactory(cd -> new javafx.beans.property.SimpleObjectProperty<>(cd.getValue().getScore() * 0.30));
-        colExamScore.setCellValueFactory(cd -> new javafx.beans.property.SimpleObjectProperty<>(cd.getValue().getScore() * 0.70));
-
         reportTable.setItems(reportList);
 
         classChoice.setConverter(new StringConverter<SchoolClass>() {
@@ -135,7 +135,7 @@ public class ReportCardController {
             return;
         }
         double total = 0;
-        for (ReportCardRow row : reportList) total += row.getScore();
+        for (ReportCardRow row : reportList) total += row.getTotalScore();
         double average = total / reportList.size();
 
         averageLabel.setText(String.format("%.0f%%", average));

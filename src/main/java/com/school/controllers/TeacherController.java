@@ -178,8 +178,18 @@ public class TeacherController {
         }
 
         GridPane grid = new GridPane();
-        grid.setHgap(10); grid.setVgap(10);
+        grid.setHgap(15);
+        grid.setVgap(10);
         grid.setPadding(new Insets(20));
+
+        // ADD THIS BLOCK TO FIX THE TRUNCATION
+        javafx.scene.layout.ColumnConstraints col1 = new javafx.scene.layout.ColumnConstraints();
+        col1.setMinWidth(120); // Forces the left column to be wide enough
+        javafx.scene.layout.ColumnConstraints col2 = new javafx.scene.layout.ColumnConstraints();
+        col2.setHgrow(javafx.scene.layout.Priority.ALWAYS); // Allows the right column to expand
+        grid.getColumnConstraints().addAll(col1, col2);
+
+        // ... (rest of your dialog code)
 
         TextField fnField = new TextField(teacher != null ? teacher.getFirstName() : "");
         TextField lnField = new TextField(teacher != null ? teacher.getLastName() : "");
@@ -194,17 +204,24 @@ public class TeacherController {
             emailField.setEditable(false); phoneField.setEditable(false);
         }
 
+        // Set minimum widths for the labels so they don't truncate
+        Label lblFn = new Label("First Name:"); lblFn.setMinWidth(100);
+        Label lblLn = new Label("Last Name:"); lblLn.setMinWidth(100);
+        Label lblEmail = new Label("Email:"); lblEmail.setMinWidth(100);
+        Label lblPhone = new Label("Phone:"); lblPhone.setMinWidth(100);
+
         int row = 0;
-        grid.add(new Label("First Name:"), 0, row); grid.add(fnField, 1, row++);
-        grid.add(new Label("Last Name:"), 0, row); grid.add(lnField, 1, row++);
-        grid.add(new Label("Email:"), 0, row); grid.add(emailField, 1, row++);
-        grid.add(new Label("Phone:"), 0, row); grid.add(phoneField, 1, row++);
+        grid.add(lblFn, 0, row); grid.add(fnField, 1, row++);
+        grid.add(lblLn, 0, row); grid.add(lnField, 1, row++);
+        grid.add(lblEmail, 0, row); grid.add(emailField, 1, row++);
+        grid.add(lblPhone, 0, row); grid.add(phoneField, 1, row++);
 
         if (teacher == null) {
-            grid.add(new Label("Username:"), 0, row); grid.add(userField, 1, row++);
-            grid.add(new Label("Password:"), 0, row); grid.add(passField, 1, row++);
+            Label lblUser = new Label("Username:"); lblUser.setMinWidth(100);
+            Label lblPass = new Label("Password:"); lblPass.setMinWidth(100);
+            grid.add(lblUser, 0, row); grid.add(userField, 1, row++);
+            grid.add(lblPass, 0, row); grid.add(passField, 1, row++);
         } else {
-            // Show Subjects and Classes inside the dialog as read-only text boxes
             String subjects = TeacherDAO.getSubjectsTaughtString(teacher.getId());
             String classes = TeacherDAO.getClassesTaughtString(teacher.getId());
 
@@ -218,10 +235,14 @@ public class TeacherController {
             classArea.setEditable(false);
             classArea.setPrefRowCount(2);
 
-            grid.add(new Label("Subjects:"), 0, row); grid.add(subjArea, 1, row++);
-            grid.add(new Label("Classes:"), 0, row); grid.add(classArea, 1, row++);
+            Label lblSubj = new Label("Subjects:"); lblSubj.setMinWidth(100);
+            Label lblClass = new Label("Classes:"); lblClass.setMinWidth(100);
+            grid.add(lblSubj, 0, row); grid.add(subjArea, 1, row++);
+            grid.add(lblClass, 0, row); grid.add(classArea, 1, row++);
         }
 
+        // Set a minimum width for the dialog so it's not too narrow
+        dialog.getDialogPane().setPrefWidth(450);
         dialog.getDialogPane().setContent(grid);
 
         dialog.showAndWait().ifPresent(res -> {

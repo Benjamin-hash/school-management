@@ -95,9 +95,17 @@ public class Database {
                     + "subject_id INTEGER NOT NULL REFERENCES subjects(id),"
                     + "term INTEGER NOT NULL CHECK(term IN (1,2,3)),"
                     + "academic_year TEXT NOT NULL,"
+                    + "class_score REAL DEFAULT 0," // <--- NEW
+                    + "exam_score REAL DEFAULT 0,"  // <--- NEW
                     + "score REAL NOT NULL CHECK(score BETWEEN 0 AND 100),"
                     + "entered_by INTEGER REFERENCES users(id),"
                     + "UNIQUE(student_id, subject_id, term, academic_year))");
+
+            // ADD THIS BLOCK right after the table creation to update old databases
+            try {
+                st.execute("ALTER TABLE grades ADD COLUMN class_score REAL DEFAULT 0");
+                st.execute("ALTER TABLE grades ADD COLUMN exam_score REAL DEFAULT 0");
+            } catch (SQLException e) { /* Ignore if exists */ }
 
             st.execute("CREATE TABLE IF NOT EXISTS fee_structures ("
                     + "id INTEGER PRIMARY KEY AUTOINCREMENT,"

@@ -149,8 +149,8 @@ public class PDFGenerator {
                 contentStream.setFont(PDType1Font.HELVETICA, 12);
 
                 for (com.school.models.ReportCardRow row : grades) {
-                    double classScore = row.getScore() * 0.30;
-                    double examScore = row.getScore() * 0.70;
+                    double classScore = row.getClassScore();
+                    double examScore = row.getExamScore() ;
 
                     contentStream.beginText();
                     contentStream.newLineAtOffset(50, yPosition);
@@ -163,7 +163,7 @@ public class PDFGenerator {
                     contentStream.showText(String.format("%.1f", examScore));
 
                     contentStream.newLineAtOffset(80, 0);
-                    contentStream.showText(String.format("%.1f", row.getScore()));
+                    contentStream.showText(String.format("%.1f", row.getTotalScore()));
 
                     contentStream.newLineAtOffset(60, 0);
                     contentStream.showText(row.getGradeLetter());
